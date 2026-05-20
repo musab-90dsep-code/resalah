@@ -1,0 +1,8 @@
+{
+  "name": "Risalah TechLabs",
+  "description": "Elite Systems Architects Agency custom partner portal dashboard with direct management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

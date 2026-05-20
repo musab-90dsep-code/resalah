@@ -1,0 +1,77 @@
+// lib/copy/dashboard.copy.ts
+
+export const DASHBOARD_COPY = {
+  NAV: {
+    OVERVIEW: 'Overview',
+    PROJECTS: 'Projects',
+    INVOICES: 'Payments',
+    MESSAGES: 'Communications',
+    FILES: 'Files & Assets',
+    NOTIFICATIONS: 'Notifications',
+    SETTINGS: 'Workspace Settings',
+  },
+  OVERVIEW: {
+    TITLE: 'Client Workspace',
+    WELCOME: 'Welcome back,',
+    SUBTITLE: 'Here is the current status of your active software builds and deliverables.',
+    METRICS: {
+      ACTIVE_PROJECTS: 'Active Builds',
+      PENDING_INVOICES: 'Unpaid Invoices',
+      UNREAD_MESSAGES: 'New Messages',
+      COMPLETED_MILESTONES: 'Milestones Completed',
+    },
+    RECENT_ACTIVITY: 'Recent Project Activity',
+    NO_ACTIVITY: 'No recent activity recorded for this workspace.',
+  },
+  PROJECTS: {
+    TITLE: 'Your Projects',
+    SUBTITLE: 'Track milestones, progress metrics, assigned specialists, and active branches.',
+    NO_PROJECTS: 'No active projects found. Ready to build something extraordinary?',
+    CTA_START: 'Schedule a discovery session',
+    BUDGET: 'Budget',
+    DEADLINE: 'Target Deadline',
+    PROGRESS: 'Build Completion Status',
+    TECH_STACK: 'Architecture Specs',
+    UPDATES: 'Milestone Dispatches',
+    POSTED_BY: 'Posted by',
+  },
+  INVOICES: {
+    TITLE: 'Financials & Invoices',
+    SUBTITLE: 'Manage balances, view quotes, download PDF receipts, and settle system invoices.',
+    NO_INVOICES: 'No current invoices found for this client account.',
+    INVOICE_NUM: 'Invoice Number',
+    AMOUNT: 'Total Settleable',
+    DUE_DATE: 'Due Date',
+    STATUS: 'Payment Status',
+    ACTIONS: {
+      PAY: 'Settle Invoice',
+      DOWNLOAD: 'Download PDF',
+    },
+  },
+  MESSAGES: {
+    TITLE: 'Direct Agency Communications',
+    SUBTITLE: 'Live synchronized link to project managers, lead developers, and architects.',
+    CHAT_PLACEHOLDER: 'Type your dispatch to the technical team...',
+    NO_CONVERSATIONS: 'No continuous chat initialized yet.',
+    ATTACHMENT: 'Attach Spec / Resource',
+  },
+  FILES: {
+    TITLE: 'Project Asset Vault',
+    SUBTITLE: 'Fully encrypted vault hosting development builds, UI designs, and agreement documents.',
+    NO_FILES: 'No uploaded files in this vault yet.',
+    UPLOADER: {
+      TITLE: 'Vault Dispatch',
+      DRAG: 'Drag & drop critical documents here, or click to explore local paths',
+      LIMITS: 'Maximum file size: 20MB. Encrypted payload storage.',
+    },
+    CATEGORY: 'Category Filter',
+  },
+  SETTINGS: {
+    TITLE: 'Workspace & Profile',
+    SUBTITLE: 'Fine-tune credential rules, notification dispatch vectors, and business metadata.',
+    PERSONAL_INFO: 'Principal Information',
+    COMPANY_INFO: 'Business Association Info',
+    PHONE: 'Contact Phone',
+    COMPANY: 'Corporate Identity',
+  },
+} as const;

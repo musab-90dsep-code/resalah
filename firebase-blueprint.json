@@ -1,0 +1,239 @@
+{
+  "entities": {
+    "User": {
+      "title": "UserProfile",
+      "description": "User profile with roles and metadata",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique Firebase Authentication ID" },
+        "email": { "type": "string", "description": "Verification email ID" },
+        "displayName": { "type": "string", "description": "Full display name" },
+        "photoURL": { "type": "string", "format": "uri" },
+        "role": { "type": "string", "enum": ["admin", "client"] },
+        "phone": { "type": "string" },
+        "company": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "isActive": { "type": "boolean" },
+        "fcmToken": { "type": "string" }
+      },
+      "required": ["uid", "email", "displayName", "role"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "An active or completed client-sponsored development track",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "clientId": { "type": "string" },
+        "assignedTeam": { "type": "array" },
+        "status": { "type": "string", "enum": ["discovery", "design", "development", "testing", "deployed", "on_hold"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "progress": { "type": "integer" },
+        "startDate": { "type": "string" },
+        "deadline": { "type": "string" },
+        "completedAt": { "type": "string" },
+        "budget": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "SAR", "AED"] },
+        "techStack": { "type": "array" },
+        "updates": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "clientId", "status", "priority", "progress", "budget", "currency", "techStack"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "A financial settlement document for deliverables",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "clientId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "sent", "viewed", "paid", "overdue", "cancelled"] },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "taxRate": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "SAR", "AED"] },
+        "dueDate": { "type": "string" },
+        "paidAt": { "type": "string" },
+        "notes": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "invoiceNumber", "clientId", "status", "items", "subtotal", "taxRate", "taxAmount", "total", "currency", "dueDate"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A communication message payload inside a conversation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "file", "image"] },
+        "fileUrl": { "type": "string" },
+        "fileName": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "conversationId", "senderId", "receiverId", "content", "type", "isRead"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A messaging channel between a client and an administrator",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "participants": { "type": "array" },
+        "projectId": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastMessageAt": { "type": "string" },
+        "unreadCount": { "type": "object" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "participants", "lastMessage", "lastMessageAt", "unreadCount"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "A secure system announcement targeted at a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["project_update", "invoice_created", "payment_received", "message", "file_uploaded", "system"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "link": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "type", "title", "body", "isRead"]
+    },
+    "File": {
+      "title": "File",
+      "description": "An asset payload index associated with a project",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "uploadedBy": { "type": "string" },
+        "name": { "type": "string" },
+        "url": { "type": "string" },
+        "storagePath": { "type": "string" },
+        "size": { "type": "integer" },
+        "mimeType": { "type": "string" },
+        "category": { "type": "string", "enum": ["design", "document", "code", "asset", "invoice", "other"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "projectId", "uploadedBy", "name", "url", "storagePath", "size", "mimeType", "category"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Profile of an elite specialized systems architect",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "department": { "type": "string", "enum": ["engineering", "design", "management", "qa"] },
+        "bio": { "type": "string" },
+        "avatar": { "type": "string" },
+        "skills": { "type": "array" },
+        "github": { "type": "string" },
+        "linkedin": { "type": "string" },
+        "isPublic": { "type": "boolean" },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "role", "department", "isPublic", "order"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Feedback received from validated client representatives",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientCompany": { "type": "string" },
+        "clientAvatar": { "type": "string" },
+        "content": { "type": "string" },
+        "rating": { "type": "integer" },
+        "projectType": { "type": "string" },
+        "isPublished": { "type": "boolean" },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "clientName", "clientCompany", "content", "rating", "isPublished", "order"]
+    },
+    "Analytics": {
+      "title": "Analytics",
+      "description": "Aggregated executive indicators on a monthly scope",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "period": { "type": "string" },
+        "revenue": { "type": "number" },
+        "newClients": { "type": "integer" },
+        "projectsCompleted": { "type": "integer" },
+        "projectsActive": { "type": "integer" },
+        "invoicesSent": { "type": "integer" },
+        "invoicesPaid": { "type": "integer" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "period", "revenue", "newClients", "projectsCompleted", "projectsActive"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile with roles and metadata"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "An active or completed sponsored system build"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": "Invoice",
+      "description": "Bespoke service invoices and status counters"
+    },
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Encrypted secure messaging records"
+    },
+    "/conversations/{conversationId}": {
+      "schema": "Conversation",
+      "description": "Aggregated conversation records mapping clients and team admins"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "In-app updates and announcements list"
+    },
+    "/files/{fileId}": {
+      "schema": "File",
+      "description": "Secured project deliverables and spec documents catalog"
+    },
+    "/team_members/{memberId}": {
+      "schema": "TeamMember",
+      "description": "Directory of specialists serving regional and global builds"
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": "Testimonial",
+      "description": "Accredited partner reviews verified for landing visibility"
+    },
+    "/analytics/{analyticsId}": {
+      "schema": "Analytics",
+      "description": "Strategic execution reporting analytics"
+    }
+  }
+}

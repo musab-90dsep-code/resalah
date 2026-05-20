@@ -1,0 +1,45 @@
+// lib/copy/global.copy.ts
+
+export const GLOBAL_COPY = {
+  APP_NAME: 'Risalah TechLabs',
+  APP_SLOGAN: 'Elite IT Solutions & Software Architecture across the Middle East',
+  COMMON_ACTIONS: {
+    SAVE: 'Save Changes',
+    CANCEL: 'Cancel',
+    DELETE: 'Delete',
+    CREATE: 'Create',
+    EDIT: 'Edit',
+    UPDATE: 'Update',
+    SUBMIT: 'Submit',
+    BACK: 'Back',
+    NEXT: 'Next',
+    PREVIOUS: 'Previous',
+    LOAD_MORE: 'Load More',
+    LOADING: 'Loading...',
+    CONFIRM: 'Confirm',
+    CLOSE: 'Close',
+    VIEW_ALL: 'View All',
+  },
+  NAV: {
+    HOME: 'Home',
+    SERVICES: 'Services',
+    PORTFOLIO: 'Portfolio',
+    TEAM: 'Meet the Team',
+    CONTACT: 'Contact Us',
+    LOGIN: 'Client Portal',
+    DASHBOARD: 'Dashboard',
+    ADMIN: 'Admin Panel',
+    LOGOUT: 'Sign Out',
+  },
+  FOOTER: {
+    RIGHTS: 'All rights reserved.',
+    DESC: 'A premier software engineering agency constructing custom web apps, mobile apps, AI integrations, and high-performance systems.',
+    SECTIONS: {
+      SERVICES: 'Services',
+      AGENCY: 'Agency',
+      PORTAL: 'Client Portal',
+    },
+    SUPPORT_EMAIL: 'hello@risalahtech.com',
+    LOCATION: 'Riyadh, Saudi Arabia | Dubai, UAE',
+  },
+} as const;

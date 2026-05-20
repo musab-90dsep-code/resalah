@@ -1,0 +1,34 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Default deny rule
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Secure project assets: /projects/{projectId}/files/{fileName}
+    match /projects/{projectId}/files/{fileName} {
+      
+      // Permit read if and only if authenticated user is the project owner (clientId matches auth.uid) or user is an admin
+      allow read: if request.auth != null && (
+        firestore.get(/databases/(default)/documents/projects/$(projectId)).data.clientId == request.auth.uid ||
+        firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
+      );
+      
+      // Permit create/delete if user is authenticated and belongs to the project or is an admin
+      allow create: if request.auth != null 
+        && request.resource.size <= 20 * 1024 * 1024 // 20MB max size
+        && !fileName.matches('(?i).*\\.(exe|sh|bat|js|gsh)$') // Anti-executable filter
+        && (
+          firestore.get(/databases/(default)/documents/projects/$(projectId)).data.clientId == request.auth.uid ||
+          firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
+        );
+        
+      allow delete: if request.auth != null && (
+        firestore.get(/databases/(default)/documents/projects/$(projectId)).data.clientId == request.auth.uid ||
+        firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
+      );
+    }
+  }
+}
